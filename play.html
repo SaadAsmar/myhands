@@ -16,6 +16,9 @@
   html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
   body { padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 30px max(14px, env(safe-area-inset-left)); }
   .wrap { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .head { display: flex; align-items: flex-start; gap: 10px; }
+  .head .ht { flex: 1; min-width: 0; }
+  .lg { width: 38px; height: 38px; border-radius: 11px; border: 1px solid var(--line); background: var(--card); color: var(--ink); display: grid; place-items: center; flex: none; cursor: pointer; padding: 0; }
   .head b { font-size: 19px; display: block; }
   .head span { color: var(--soft); font-size: 14px; }
   .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; text-align: center; color: var(--soft); }
@@ -46,6 +49,8 @@
   .gb.above { transform: translate(-50%,-100%); }
   .gb input { width: 120px; border: 0; border-radius: 7px; padding: 5px 8px; font: inherit; font-size: 16px; background: #fff; color: #1b1f23; outline: none; }
   .gb button { background: #ffd54a; color: #1b1f23; border: 0; font-size: 14px; padding: 0 10px; }
+  .msg.top { top: 50%; }
+  .msg button { background: #ffd54a; color: #1b1f23; border: 0; margin-inline-start: 6px; }
   .msg { left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 8; max-width: 88%; padding: 6px 10px; font-weight: 600; text-align: center; }
   .bar { display: flex; gap: 8px; align-items: center; padding: 0 2px; }
   .bar b { flex: 1; font-size: 13px; color: #fff; }
@@ -73,11 +78,41 @@
 
   function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // LN: English / Arabic (the phone's language first; the 🌐 button switches and is remembered).
+  var LANG = ls('mh_lang') || (/^ar/i.test(navigator.language || '') ? 'ar' : 'en');
+  var TX = {
+    en: { loading: 'Loading…', noLink: 'This link does not work.', off: 'This link is closed.', over: 'This game is over.', closed: '🔒 Changes are closed.',
+      yourName: 'Your name', guestName: 'Guest name', save: 'Save', cancel: 'Cancel', one: '1 change · not saved', many: ' changes · not saved',
+      left: 'You left · Save to confirm', benchLocked: 'The bench opens when the pitch is full', stay: 'You can’t move from the pitch to the bench',
+      oneGuest: 'You can add 1 guest', saved: 'Saved ✓', addedBy: 'Added by ', byYou: 'Added by you', bench: 'Bench', you: 'You',
+      moveHint: 'Tap a free place to move, or here again to leave', free: 'Free place', placeFree: '🔔 A place is free', takeIt: 'Take it',
+      net: 'No connection. Try again.', err: 'Something went wrong. Try again.', other: 'العربية' },
+    ar: { loading: 'جارٍ التحميل…', noLink: 'هذا الرابط لا يعمل.', off: 'هذا الرابط مغلق.', over: 'انتهت هذه المباراة.', closed: '🔒 انتهى وقت التعديل.',
+      yourName: 'اسمك', guestName: 'اسم الضيف', save: 'حفظ', cancel: 'إلغاء', one: 'تعديل واحد غير محفوظ', many: ' تعديلات غير محفوظة',
+      left: 'غادرت مكانك · اضغط حفظ للتأكيد', benchLocked: 'الاحتياط يُفتح عندما يكتمل الملعب', stay: 'لا يمكن الانتقال من الملعب إلى الاحتياط',
+      oneGuest: 'يمكنك إضافة ضيف واحد', saved: 'تم الحفظ ✓', addedBy: 'أضافه ', byYou: 'أضفته أنت', bench: 'احتياط', you: 'أنت',
+      moveHint: 'اضغط مكانًا فارغًا للانتقال، أو هنا مجددًا للمغادرة', free: 'مكان فارغ', placeFree: '🔔 يوجد مكان فارغ', takeIt: 'خذه',
+      net: 'لا يوجد اتصال. حاول مجددًا.', err: 'حدث خطأ. حاول مجددًا.', other: 'English' }
+  };
+  function T(k) { return (TX[LANG] || TX.en)[k] || TX.en[k] || k; }
+  /** Messages from the server, in Arabic when needed. */
+  function TS(m) {
+    m = String(m || ''); if (LANG !== 'ar') return m;
+    var map = { 'This link does not work.': T('noLink'), 'This link is closed.': T('off'), 'This game is over.': T('over'),
+      'The changes deadline has passed.': 'انتهى وقت التعديل.', 'You can add 1 guest.': T('oneGuest'), 'Open the link again.': 'افتح الرابط مجددًا.',
+      'You can only remove yourself or your guests.': 'يمكنك إزالة نفسك أو ضيفك فقط.', 'Only the organizer moves other players.': 'المنظّم فقط ينقل اللاعبين الآخرين.' };
+    if (map[m]) return map[m];
+    return m.replace(/That place was just taken — you are on the bench\./g, 'تم حجز هذا المكان للتو — أنت على الاحتياط.')
+      .replace(/That place was just taken — you are in another place\./g, 'تم حجز هذا المكان للتو — حصلت على مكان آخر.')
+      .replace(/“([^”]*)”: that place was just taken — moved to the bench\./g, '«$1»: تم حجز المكان — نُقل إلى الاحتياط.')
+      .replace(/“([^”]*)”: that place was just taken — moved to another place\./g, '«$1»: تم حجز المكان — نُقل إلى مكان آخر.')
+      .replace(/(“([^”]*)”: )?that place was just taken — the event is full\./g, function (a, b, n) { return (n ? '«' + n + '»: ' : '') + 'المباراة مكتملة.'; });
+  }
   function call(action, payload, ok, bad) {
     fetch(DATA_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, payload: payload }) })
       .then(function (r) { return r.json(); })
-      .then(function (r) { if (r && r.ok) ok(r.data); else bad((r && r.error) || { message: 'Something went wrong. Try again.' }); })
-      .catch(function () { bad({ code: 'NET', message: 'No connection. Try again.' }); });
+      .then(function (r) { if (r && r.ok) ok(r.data); else bad((r && r.error) || { message: T('err') }); })
+      .catch(function () { bad({ code: 'NET', message: T('net') }); });
   }
   function places() {
     var n = V.spots === 10 ? 10 : 12, out = [];
@@ -102,7 +137,7 @@
   function say(m) { st.msg = m; clearTimeout(msgT); draw(); msgT = setTimeout(function () { st.msg = ''; draw(); }, m.length > 40 ? 4500 : 2200); }
   function load() {
     if (draft || st.box || st.saving) return;
-    call('link.get', { code: code, key: key }, function (v) { V = v; st.err = ''; draw(); }, function (e) { if (e.code === 'NET' && V) return; if (e.code !== 'NET') V = null; st.err = e.message; draw(); });
+    call('link.get', { code: code, key: key }, function (v) { V = v; st.err = ''; draw(); }, function (e) { if (e.code === 'NET' && V) return; if (e.code !== 'NET') V = null; st.err = TS(e.message); draw(); });
   }
   function tap(id) {
     var d = cur(), w = d[id], mine = mineAt(d), wasPop = st.pop, hadBox = st.box;
@@ -110,16 +145,21 @@
     var ro = V.over || V.closed;
     if (ro) { st.pop = w && wasPop !== id ? id : null; draw(); return; }
     if (w && w.mine) {
-      if (st.moving) { delete edit()[id]; st.moving = false; say('You left · Save to confirm'); return; }
+      if (st.moving) { delete edit()[id]; st.moving = false; say(T('left')); return; }
       st.moving = true; st.pop = id; draw(); return;
     }
     if (w) { st.moving = false; st.pop = wasPop === id ? null : id; draw(); return; }
-    if (id[0] === 'N') { say('Only the organizer uses the bench'); return; }
+    // BN: the bench opens for everyone once the pitch is full; someone on the pitch stays on the pitch.
+    var pitchFull = places().every(function (p) { return d[p.id]; });
+    if (id[0] === 'N') {
+      if (!pitchFull) { say(T('benchLocked')); return; }
+      if (st.moving && mine && mine[0] !== 'N') { st.moving = false; say(T('stay')); return; }
+    }
     if (st.moving) { var e = edit(); e[id] = e[mine]; delete e[mine]; st.moving = false; draw(); return; }
     if (hadBox === id) { draw(); return; }
     if (mine) {
       var g = Object.keys(d).filter(function (k) { return d[k].myGuest; }).length;
-      if (g >= 1) { say('You can add 1 guest'); return; }
+      if (g >= 1) { say(T('oneGuest')); return; }
       st.box = id; st.boxKind = 'guest'; draw(); return;
     }
     st.box = id; st.boxKind = 'me'; draw();
@@ -140,24 +180,26 @@
     var me = mineAt(draft), nm = me ? draft[me].name : '';
     call('link.save', { code: code, key: key, name: nm, ops: o }, function (v) {
       V = v; draft = null; st.saving = false; st.moving = false;
-      say(v.notes && v.notes.length ? v.notes.join(' ') : 'Saved ✓');
-    }, function (e) { st.saving = false; say(e.message); });
+      say(v.notes && v.notes.length ? TS(v.notes.join(' ')) : T('saved'));
+    }, function (e) { st.saving = false; say(TS(e.message)); });
   }
   function fmtDay(s) {
     var d = new Date(String(s).slice(0, 10) + 'T12:00:00'); if (isNaN(d)) return '';
-    return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+    return d.toLocaleDateString(LANG === 'ar' ? 'ar-LB-u-nu-latn' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
   }
   function draw() {
     var app = document.getElementById('app');
-    if (!code) { app.innerHTML = '<div class="box">This link does not work.</div>'; return; }
-    if (!V) { app.innerHTML = '<div class="box">' + esc(st.err || 'Loading…') + '</div>'; return; }
+    document.documentElement.lang = LANG; document.body.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    var globe = '<button class="lg" data-act="lang" aria-label="' + T('other') + '" title="' + T('other') + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9 M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg></button>';
+    if (!code) { app.innerHTML = '<div class="head"><div class="ht"></div>' + globe + '</div><div class="box">' + T('noLink') + '</div>'; return; }
+    if (!V) { app.innerHTML = '<div class="head"><div class="ht"></div>' + globe + '</div><div class="box">' + esc(st.err || T('loading')) + '</div>'; return; }
     var d = cur(), sv = saved(), cols = String(V.colors || '').split(','), ro = V.over || V.closed;
     if (cols.length !== 2) cols = ['#2f6fd6', '#d64545'];
     var chg = function (id) { var a = d[id], b = sv[id]; return a ? (!b || a.id !== b.id || a.name !== b.name) : !!b; };
-    var h = '<div class="head"><b>' + esc(V.title) + '</b><span>' + esc([fmtDay(V.day), V.time, V.where].filter(Boolean).join(' · ')) + '</span></div>';
-    if (V.over) h += '<div class="note">This game is over.</div>';
-    else if (V.closed) h += '<div class="note">🔒 Changes are closed.</div>';
-    h += '<div class="ter"><div class="field" id="fld">' +
+    var h = '<div class="head"><div class="ht"><b dir="auto">' + esc(V.title) + '</b><span>' + esc([fmtDay(V.day), V.time, V.where].filter(Boolean).join(' · ')) + '</span></div>' + globe + '</div>';
+    if (V.over) h += '<div class="note">' + T('over') + '</div>';
+    else if (V.closed) h += '<div class="note">' + T('closed') + '</div>';
+    h += '<div class="ter" dir="ltr"><div class="field" id="fld">' +
       '<i class="ln" style="left:5%;right:5%;top:3%;bottom:3%;border-radius:6px"></i><i class="ln" style="left:5%;right:5%;top:50%;height:0;border-width:2px 0 0"></i>' +
       '<i class="ln" style="left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%"></i>' +
       '<i class="ln" style="left:30%;right:30%;top:3%;height:11%;border-top:0"></i><i class="ln" style="left:30%;right:30%;bottom:3%;height:11%;border-bottom:0"></i>';
@@ -165,8 +207,8 @@
       var w = d[p.id], c = p.team === 'A' ? cols[0] : cols[1], light = c === '#f5f5f5' || c === '#f2c230';
       var cl = 'sp' + (w ? ' t' : '') + (w && w.pend ? ' pend' : '') + (chg(p.id) ? ' chg' : '') + (w && w.mine ? ' me' : '') + (st.moving && w && w.mine ? ' lit' : '') +
         (st.moving && !w ? ' goal' : '') + (!w && !ro && !st.moving ? ' plus' : '');
-      h += '<div class="' + cl + '" data-id="' + p.id + '" role="button" aria-label="' + esc(w ? w.name : 'Free place') + '" style="left:' + p.x + '%;top:' + p.y + '%;' +
-        (w ? 'background:' + c + ';border-color:' + c + ';color:' + (light ? '#1b1f23' : '#fff') : 'border-color:' + c) + '"><span class="n">' + esc(w ? (w.mine ? w.name || 'You' : w.name) : '') + '</span>' +
+      h += '<div class="' + cl + '" data-id="' + p.id + '" role="button" aria-label="' + esc(w ? w.name : T('free')) + '" style="left:' + p.x + '%;top:' + p.y + '%;' +
+        (w ? 'background:' + c + ';border-color:' + c + ';color:' + (light ? '#1b1f23' : '#fff') : 'border-color:' + c) + '"><span class="n">' + esc(w ? (w.mine ? w.name || T('you') : w.name) : '') + '</span>' +
         (p.gk ? '<span class="gl">' + GLOVE + '</span>' : '') + '</div>';
     });
     ['N0', 'N1', 'N2'].forEach(function (id, i) {
@@ -177,23 +219,23 @@
       var w = d[st.pop], pp = pos(st.pop), below = !pp.bench && pp.y < 18, act = '';
       if (w.mine && !ro) act = '<button data-act="rename" aria-label="Change your name">✎</button>';
       else if (w.myGuest && !ro) act = '<button data-act="rm">Remove</button>';
-      var sub = w.guest ? 'Added by ' + (w.myGuest ? 'you' : (w.by || '?')) : '';
-      if (pp.bench) sub = sub ? sub + ' · Bench' : 'Bench';
-      if (w.mine && st.moving) sub = 'Tap a free place to move, or here again to leave';
+      var sub = w.guest ? (w.myGuest ? T('byYou') : T('addedBy') + (w.by || '?')) : '';
+      if (pp.bench) sub = sub ? sub + ' · ' + T('bench') : T('bench');
+      if (w.mine && st.moving) sub = T('moveHint');
       h += '<div class="dk pop' + (pp.bench ? ' side' : below ? ' below' : '') + '" data-stop="1" style="' +
         (pp.bench ? 'left:20px;top:' + pp.y + '%' : 'left:' + Math.min(68, Math.max(32, pp.x)) + '%;top:calc(' + pp.y + '% ' + (below ? '+ 22px' : '- 22px') + ')') + '">' +
-        '<span><b>' + esc(w.mine ? (w.name || 'You') : w.name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + act + '</div>';
+        '<span dir="' + (LANG === 'ar' ? 'rtl' : 'ltr') + '"><b dir="auto">' + esc(w.mine ? (w.name || T('you')) : w.name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + act + '</div>';
     }
     if (st.box) {
-      var gp = pos(st.box), up = gp.y > 78, ph = st.boxKind === 'guest' ? 'Guest name' : 'Your name';
+      var gp = pos(st.box), up = gp.y > 78, ph = st.boxKind === 'guest' ? T('guestName') : T('yourName');
       var pre = st.boxKind === 'me' ? ls('mh_link_name') : st.boxKind === 'rename' ? (d[st.box] || {}).name : '';
       h += '<div class="dk gb' + (up ? ' above' : '') + '" data-stop="1" style="left:' + Math.min(76, Math.max(24, gp.x)) + '%;top:calc(' + gp.y + '% ' + (up ? '- 22px' : '+ 22px') + ')">' +
         '<input id="gi" maxlength="40" autocomplete="off" dir="auto" placeholder="' + ph + '" enterkeyhint="done" value="' + esc(pre || '') + '"><button data-act="ok" aria-label="OK">✓</button></div>';
     }
-    if (st.msg) h += '<div class="dk msg" data-stop="1">' + esc(st.msg) + '</div>';
+    if (st.msg) h += '<div class="dk msg" data-stop="1" dir="' + (LANG === 'ar' ? 'rtl' : 'ltr') + '">' + esc(st.msg) + '</div>';
     h += '</div>';
     var o = ops();
-    if (o.length) h += '<div class="bar"><b>' + o.length + (o.length === 1 ? ' change' : ' changes') + ' · not saved</b><button class="no" data-act="cancel">Cancel</button><button class="ok" data-act="save">' + (st.saving ? '…' : 'Save') + '</button></div>';
+    if (o.length) h += '<div class="bar" dir="' + (LANG === 'ar' ? 'rtl' : 'ltr') + '"><b>' + (o.length === 1 ? T('one') : o.length + T('many')) + '</b><button class="no" data-act="cancel">' + T('cancel') + '</button><button class="ok" data-act="save">' + (st.saving ? '…' : T('save')) + '</button></div>';
     h += '</div>';
     app.innerHTML = h;
     if (st.box) setTimeout(function () { var i = document.getElementById('gi'); if (i) i.focus(); }, 30);
@@ -206,6 +248,8 @@
       else if (k === 'save') save();
       else if (k === 'cancel') { draft = null; st.moving = false; st.box = null; st.pop = null; draw(); }
       else if (k === 'rm') { var d = edit(); delete d[st.pop]; st.pop = null; draw(); }
+      else if (k === 'lang') { LANG = LANG === 'ar' ? 'en' : 'ar'; ls('mh_lang', LANG); draw(); }
+      else if (k === 'take') { st.pop = null; st.box = null; st.moving = true; draw(); }
       else if (k === 'rename') { st.box = st.pop; st.boxKind = 'rename'; st.pop = null; st.moving = false; draw(); }
       return;
     }
