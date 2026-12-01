@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>⚽ Football · MyHands</title>
+<meta property="og:title" content="⚽ Football game">
+<meta property="og:description" content="Tap a free place to play.">
+<style>
+  /* ===== Paste the address of your MyHands Data web app below (Deploy → Manage deployments → Web app URL). ===== */
+</style>
+<script>var DATA_URL = 'https://script.google.com/macros/s/AKfycbzQelg4rXTznMMPpdzcomH0FaZwGGFqZUl-0PMcDCY94EWXUZg6ZmPVQunu45BspC-E/exec';</script>
+<style>
+  :root { --bg: #eef1f5; --card: #fff; --ink: #1b1f23; --soft: #6b7684; --line: #dfe4ea; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { padding: max(14px, env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) 30px max(14px, env(safe-area-inset-left)); }
+  .wrap { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+  .head b { font-size: 19px; display: block; }
+  .head span { color: var(--soft); font-size: 14px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; text-align: center; color: var(--soft); }
+  .ter { background: #3c8a4c; border-radius: 18px; padding: 8px; display: flex; flex-direction: column; gap: 8px; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+  .field { position: relative; width: 100%; aspect-ratio: 3 / 4.2; border-radius: 12px; background: repeating-linear-gradient(0deg, #3f8f4f 0 10%, #45995a 10% 20%); }
+  .ln { position: absolute; border: 2px solid rgba(255,255,255,.7); pointer-events: none; }
+  .sp { position: absolute; min-width: 58px; max-width: 84px; height: 30px; transform: translate(-50%,-50%); border-radius: 9px; padding: 0 8px; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 800; white-space: nowrap; color: #fff; border: 2px dashed rgba(255,255,255,.85); background: rgba(255,255,255,.1); cursor: pointer; }
+  .sp .n { overflow: hidden; text-overflow: ellipsis; }
+  .sp.t { border-style: solid; }
+  .sp.pend { opacity: .55; }
+  .sp.plus::before { content: "+"; font-size: 16px; opacity: .85; }
+  .sp.me { box-shadow: 0 0 0 2.5px #fff; }
+  .sp.lit { box-shadow: 0 0 0 3px #ffd54a, 0 0 14px #ffd54a; transform: translate(-50%,-50%) scale(1.08); }
+  .sp.goal { border-color: #ffd54a; background: rgba(255,213,74,.18); }
+  .sp.chg::after, .bl.chg::after { content: ""; position: absolute; left: -5px; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: #ffd54a; border: 2px solid #fff; }
+  .gl { position: absolute; top: -13px; right: -16px; width: 24px; height: 24px; padding: 2px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); }
+  .gl svg { width: 100%; height: 100%; display: block; }
+  .bl { position: absolute; left: 2px; width: 15px; height: 15px; transform: translate(-50%,-50%); border-radius: 50%; border: 2px solid rgba(255,255,255,.8); background: rgba(255,255,255,.12); cursor: pointer; }
+  .bl.t { border-color: #fff; background: #6b7684; }
+  .bl.me { box-shadow: 0 0 0 2px #fff, 0 0 0 4px #1b1f23; }
+  .bl.lit { box-shadow: 0 0 0 3px #ffd54a, 0 0 10px #ffd54a; }
+  .dk { position: absolute; z-index: 7; background: #1b1f23; color: #fff; border-radius: 10px; box-shadow: 0 4px 14px rgba(0,0,0,.3); font-size: 13px; }
+  .pop { transform: translate(-50%,-100%); padding: 5px 10px; width: max-content; max-width: 230px; display: flex; gap: 8px; align-items: center; }
+  .pop.below { transform: translate(-50%,0); } .pop.side { transform: translate(0,-50%); }
+  .pop b { font-size: 13.5px; } .pop small { display: block; opacity: .75; font-size: 12px; }
+  .dk button { border: 1px solid rgba(255,255,255,.35); background: none; color: #fff; border-radius: 8px; padding: 2px 8px; font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+  .gb { transform: translate(-50%,0); padding: 4px; display: flex; gap: 4px; }
+  .gb.above { transform: translate(-50%,-100%); }
+  .gb input { width: 120px; border: 0; border-radius: 7px; padding: 5px 8px; font: inherit; font-size: 16px; background: #fff; color: #1b1f23; outline: none; }
+  .gb button { background: #ffd54a; color: #1b1f23; border: 0; font-size: 14px; padding: 0 10px; }
+  .msg { left: 50%; top: 50%; transform: translate(-50%,-50%); z-index: 8; max-width: 88%; padding: 6px 10px; font-weight: 600; text-align: center; }
+  .bar { display: flex; gap: 8px; align-items: center; padding: 0 2px; }
+  .bar b { flex: 1; font-size: 13px; color: #fff; }
+  .bar button { border: 0; border-radius: 9px; padding: 7px 14px; font: inherit; font-weight: 800; cursor: pointer; }
+  .bar .ok { background: #fff; color: #1b5e2c; } .bar .no { background: rgba(0,0,0,.22); color: #fff; }
+  .note { color: var(--soft); font-size: 13px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="box">Loading…</div></div>
+<script>
+(function () {
+  var GLOVE = '<svg viewBox="0 0 36 36"><g transform="translate(0 1) rotate(-14 13 16) scale(.85)"><rect x="2.6" y="10.5" width="4.4" height="11" rx="2.2" fill="#c9d0d8" transform="rotate(-28 5.6 20)"></rect><rect x="5.2" y="3.6" width="4.2" height="13" rx="2.1" fill="#c9d0d8"></rect><rect x="9.4" y="1.6" width="4.2" height="14" rx="2.1" fill="#c9d0d8"></rect><rect x="13.6" y="2.6" width="4.2" height="13" rx="2.1" fill="#c9d0d8"></rect><rect x="17.6" y="6" width="3.8" height="10" rx="1.9" fill="#c9d0d8"></rect><path d="M5.2 12h16.2v7.4c0 3-2.4 5.4-5.4 5.4h-5.6c-2.9 0-5.2-2.3-5.2-5.2z" fill="#c9d0d8"></path><path d="M9.4 7v7.6 M13.6 6v8.6 M17.6 8v6.6" stroke="#7d8794" stroke-width=".9" stroke-linecap="round"></path><rect x="5.4" y="23.4" width="16" height="7.4" rx="1.6" fill="#2b3036"></rect><path d="M5.4 27.6l16-2.2" stroke="#c9d0d8" stroke-width="1.6"></path></g><g transform="translate(24 24)"><circle r="7" fill="#fff" stroke="#1b1f23" stroke-width="1.1"></circle><path d="M0-2.6l2.5 1.8-1 2.9h-3l-1-2.9z" fill="#1b1f23"></path><path d="M0-2.6V-7 M2.5-.8l4.2-1.4 M1.5 2.1l2.6 3.6 M-1.5 2.1l-2.6 3.6 M-2.5-.8l-4.2-1.4" stroke="#1b1f23" stroke-width=".8"></path></g></svg>';
+  var LAY = { 10: { A: [[50, 7], [30, 24], [70, 24], [30, 40], [70, 40]], B: [[50, 93], [30, 76], [70, 76], [30, 60], [70, 60]] },
+    12: { A: [[50, 7], [25, 21], [75, 21], [50, 30], [27, 42], [73, 42]], B: [[50, 93], [25, 79], [75, 79], [50, 70], [27, 58], [73, 58]] } };
+  var BY = [43, 50, 57];
+  var code = (location.search.match(/[?&]e=([A-Za-z0-9]+)/) || [])[1] || '';
+  var key = ls('mh_link_key');
+  if (!/^[A-Za-z0-9_-]{16,64}$/.test(key || '')) {
+    var abc = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789', a = new Uint8Array(24);
+    (window.crypto || window.msCrypto).getRandomValues(a); key = ''; for (var i = 0; i < 24; i++) key += abc.charAt(a[i] % abc.length);
+    ls('mh_link_key', key);
+  }
+  var V = null, draft = null, st = { moving: false, pop: null, box: null, boxKind: '', msg: '', saving: false, err: '' }, msgT = null, poll = null;
+
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function call(action, payload, ok, bad) {
+    fetch(DATA_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, payload: payload }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (r && r.ok) ok(r.data); else bad((r && r.error) || { message: 'Something went wrong. Try again.' }); })
+      .catch(function () { bad({ code: 'NET', message: 'No connection. Try again.' }); });
+  }
+  function places() {
+    var n = V.spots === 10 ? 10 : 12, out = [];
+    ['A', 'B'].forEach(function (k) { LAY[n][k].forEach(function (p, i) { out.push({ id: k + i, x: p[0], y: p[1], gk: i === 0, team: k }); }); });
+    return out;
+  }
+  function pos(id) { if (id[0] === 'N') return { id: id, x: 0, y: BY[+id.slice(1)], bench: true }; return places().filter(function (p) { return p.id === id; })[0]; }
+  function saved() { var m = {}; (V.places || []).forEach(function (p) { m[p.place] = p; }); return m; }
+  function cur() { return draft || saved(); }
+  function edit() { if (!draft) draft = JSON.parse(JSON.stringify(saved())); return draft; }
+  function mineAt(d) { return Object.keys(d).filter(function (k) { return d[k].mine; })[0]; }
+  function ops() {
+    if (!draft) return [];
+    var sv = saved(), out = [], at = {}, dAt = {};
+    Object.keys(sv).forEach(function (p) { if (sv[p].id) at[sv[p].id] = p; });
+    Object.keys(draft).forEach(function (p) { if (draft[p].id) dAt[draft[p].id] = p; });
+    Object.keys(at).forEach(function (id) { if (!(id in dAt)) out.push({ op: 'remove', spotId: id }); else if (dAt[id] !== at[id]) out.push({ op: 'set', spotId: id, place: dAt[id] }); });
+    Object.keys(draft).forEach(function (p) { var o = draft[p]; if (!o.id && o.mine) out.push({ op: 'take', place: p, name: o.name }); if (!o.id && o.myGuest) out.push({ op: 'guest', place: p, label: o.name }); });
+    var me = mineAt(draft); if (me && draft[me].id && draft[me].name !== V.myName) out.push({ op: 'rename', name: draft[me].name });
+    return out;
+  }
+  function say(m) { st.msg = m; clearTimeout(msgT); draw(); msgT = setTimeout(function () { st.msg = ''; draw(); }, m.length > 40 ? 4500 : 2200); }
+  function load() {
+    if (draft || st.box || st.saving) return;
+    call('link.get', { code: code, key: key }, function (v) { V = v; st.err = ''; draw(); }, function (e) { if (e.code === 'NET' && V) return; if (e.code !== 'NET') V = null; st.err = e.message; draw(); });
+  }
+  function tap(id) {
+    var d = cur(), w = d[id], mine = mineAt(d), wasPop = st.pop, hadBox = st.box;
+    st.pop = null; st.box = null;
+    var ro = V.over || V.closed;
+    if (ro) { st.pop = w && wasPop !== id ? id : null; draw(); return; }
+    if (w && w.mine) {
+      if (st.moving) { delete edit()[id]; st.moving = false; say('You left · Save to confirm'); return; }
+      st.moving = true; st.pop = id; draw(); return;
+    }
+    if (w) { st.moving = false; st.pop = wasPop === id ? null : id; draw(); return; }
+    if (id[0] === 'N') { say('Only the organizer uses the bench'); return; }
+    if (st.moving) { var e = edit(); e[id] = e[mine]; delete e[mine]; st.moving = false; draw(); return; }
+    if (hadBox === id) { draw(); return; }
+    if (mine) {
+      var g = Object.keys(d).filter(function (k) { return d[k].myGuest; }).length;
+      if (g >= 1) { say('You can add 1 guest'); return; }
+      st.box = id; st.boxKind = 'guest'; draw(); return;
+    }
+    st.box = id; st.boxKind = 'me'; draw();
+  }
+  function boxOk() {
+    var i = document.getElementById('gi'), v = String(i ? i.value : '').trim().slice(0, 40);
+    if (!v || !st.box) return;
+    var e = edit();
+    if (st.boxKind === 'me') { e[st.box] = { name: v, mine: true }; ls('mh_link_name', v); }
+    else if (st.boxKind === 'rename') { e[st.box].name = v; ls('mh_link_name', v); }
+    else e[st.box] = { name: v, guest: true, myGuest: true, by: (e[mineAt(e)] || {}).name || '' };
+    st.box = null; st.moving = false; draw();
+  }
+  function save() {
+    var o = ops(); if (st.saving) return;
+    if (!o.length) { draft = null; draw(); return; }
+    st.saving = true; draw();
+    var me = mineAt(draft), nm = me ? draft[me].name : '';
+    call('link.save', { code: code, key: key, name: nm, ops: o }, function (v) {
+      V = v; draft = null; st.saving = false; st.moving = false;
+      say(v.notes && v.notes.length ? v.notes.join(' ') : 'Saved ✓');
+    }, function (e) { st.saving = false; say(e.message); });
+  }
+  function fmtDay(s) {
+    var d = new Date(String(s).slice(0, 10) + 'T12:00:00'); if (isNaN(d)) return '';
+    return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  function draw() {
+    var app = document.getElementById('app');
+    if (!code) { app.innerHTML = '<div class="box">This link does not work.</div>'; return; }
+    if (!V) { app.innerHTML = '<div class="box">' + esc(st.err || 'Loading…') + '</div>'; return; }
+    var d = cur(), sv = saved(), cols = String(V.colors || '').split(','), ro = V.over || V.closed;
+    if (cols.length !== 2) cols = ['#2f6fd6', '#d64545'];
+    var chg = function (id) { var a = d[id], b = sv[id]; return a ? (!b || a.id !== b.id || a.name !== b.name) : !!b; };
+    var h = '<div class="head"><b>' + esc(V.title) + '</b><span>' + esc([fmtDay(V.day), V.time, V.where].filter(Boolean).join(' · ')) + '</span></div>';
+    if (V.over) h += '<div class="note">This game is over.</div>';
+    else if (V.closed) h += '<div class="note">🔒 Changes are closed.</div>';
+    h += '<div class="ter"><div class="field" id="fld">' +
+      '<i class="ln" style="left:5%;right:5%;top:3%;bottom:3%;border-radius:6px"></i><i class="ln" style="left:5%;right:5%;top:50%;height:0;border-width:2px 0 0"></i>' +
+      '<i class="ln" style="left:50%;top:50%;width:22%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%"></i>' +
+      '<i class="ln" style="left:30%;right:30%;top:3%;height:11%;border-top:0"></i><i class="ln" style="left:30%;right:30%;bottom:3%;height:11%;border-bottom:0"></i>';
+    places().forEach(function (p) {
+      var w = d[p.id], c = p.team === 'A' ? cols[0] : cols[1], light = c === '#f5f5f5' || c === '#f2c230';
+      var cl = 'sp' + (w ? ' t' : '') + (w && w.pend ? ' pend' : '') + (chg(p.id) ? ' chg' : '') + (w && w.mine ? ' me' : '') + (st.moving && w && w.mine ? ' lit' : '') +
+        (st.moving && !w ? ' goal' : '') + (!w && !ro && !st.moving ? ' plus' : '');
+      h += '<div class="' + cl + '" data-id="' + p.id + '" role="button" aria-label="' + esc(w ? w.name : 'Free place') + '" style="left:' + p.x + '%;top:' + p.y + '%;' +
+        (w ? 'background:' + c + ';border-color:' + c + ';color:' + (light ? '#1b1f23' : '#fff') : 'border-color:' + c) + '"><span class="n">' + esc(w ? (w.mine ? w.name || 'You' : w.name) : '') + '</span>' +
+        (p.gk ? '<span class="gl">' + GLOVE + '</span>' : '') + '</div>';
+    });
+    ['N0', 'N1', 'N2'].forEach(function (id, i) {
+      var w = d[id];
+      h += '<div class="bl' + (w ? ' t' : '') + (w && w.mine ? ' me' : '') + (st.moving && w && w.mine ? ' lit' : '') + (chg(id) ? ' chg' : '') + '" data-id="' + id + '" role="button" aria-label="Bench" style="top:' + BY[i] + '%"></div>';
+    });
+    if (st.pop && d[st.pop]) {
+      var w = d[st.pop], pp = pos(st.pop), below = !pp.bench && pp.y < 18, act = '';
+      if (w.mine && !ro) act = '<button data-act="rename" aria-label="Change your name">✎</button>';
+      else if (w.myGuest && !ro) act = '<button data-act="rm">Remove</button>';
+      var sub = w.guest ? 'Added by ' + (w.myGuest ? 'you' : (w.by || '?')) : '';
+      if (pp.bench) sub = sub ? sub + ' · Bench' : 'Bench';
+      if (w.mine && st.moving) sub = 'Tap a free place to move, or here again to leave';
+      h += '<div class="dk pop' + (pp.bench ? ' side' : below ? ' below' : '') + '" data-stop="1" style="' +
+        (pp.bench ? 'left:20px;top:' + pp.y + '%' : 'left:' + Math.min(68, Math.max(32, pp.x)) + '%;top:calc(' + pp.y + '% ' + (below ? '+ 22px' : '- 22px') + ')') + '">' +
+        '<span><b>' + esc(w.mine ? (w.name || 'You') : w.name) + '</b>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' + act + '</div>';
+    }
+    if (st.box) {
+      var gp = pos(st.box), up = gp.y > 78, ph = st.boxKind === 'guest' ? 'Guest name' : 'Your name';
+      var pre = st.boxKind === 'me' ? ls('mh_link_name') : st.boxKind === 'rename' ? (d[st.box] || {}).name : '';
+      h += '<div class="dk gb' + (up ? ' above' : '') + '" data-stop="1" style="left:' + Math.min(76, Math.max(24, gp.x)) + '%;top:calc(' + gp.y + '% ' + (up ? '- 22px' : '+ 22px') + ')">' +
+        '<input id="gi" maxlength="40" autocomplete="off" dir="auto" placeholder="' + ph + '" enterkeyhint="done" value="' + esc(pre || '') + '"><button data-act="ok" aria-label="OK">✓</button></div>';
+    }
+    if (st.msg) h += '<div class="dk msg" data-stop="1">' + esc(st.msg) + '</div>';
+    h += '</div>';
+    var o = ops();
+    if (o.length) h += '<div class="bar"><b>' + o.length + (o.length === 1 ? ' change' : ' changes') + ' · not saved</b><button class="no" data-act="cancel">Cancel</button><button class="ok" data-act="save">' + (st.saving ? '…' : 'Save') + '</button></div>';
+    h += '</div>';
+    app.innerHTML = h;
+    if (st.box) setTimeout(function () { var i = document.getElementById('gi'); if (i) i.focus(); }, 30);
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('[data-act]');
+    if (a) {
+      var k = a.getAttribute('data-act');
+      if (k === 'ok') boxOk();
+      else if (k === 'save') save();
+      else if (k === 'cancel') { draft = null; st.moving = false; st.box = null; st.pop = null; draw(); }
+      else if (k === 'rm') { var d = edit(); delete d[st.pop]; st.pop = null; draw(); }
+      else if (k === 'rename') { st.box = st.pop; st.boxKind = 'rename'; st.pop = null; st.moving = false; draw(); }
+      return;
+    }
+    var s = e.target.closest('[data-id]');
+    if (s) { tap(s.getAttribute('data-id')); return; }
+    if (e.target.closest('[data-stop]')) return;
+    if (e.target.closest('#fld') && (st.moving || st.box || st.pop)) { st.moving = false; st.box = null; st.pop = null; draw(); }
+  });
+  document.addEventListener('keydown', function (e) { if (e.target && e.target.id === 'gi' && e.key === 'Enter') { e.preventDefault(); boxOk(); } });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(); });
+  poll = setInterval(function () { if (!document.hidden) load(); }, 15000);
+  draw(); load();
+})();
+</script>
+</body>
+</html>
