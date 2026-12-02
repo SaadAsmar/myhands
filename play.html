@@ -19,6 +19,7 @@
   .head { display: flex; align-items: flex-start; gap: 10px; }
   .head .ht { flex: 1; min-width: 0; }
   .lgw { display: flex; align-items: center; gap: 6px; flex: none; color: var(--ink); }
+  .lgw .gb2 { border: 0; background: none; color: inherit; padding: 4px; display: grid; place-items: center; cursor: pointer; }
   .lgw .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; background: var(--card); padding: 3px 4px; gap: 2px; }
   .lgw .seg button { border: 0; background: none; font: inherit; font-size: 13px; font-weight: 800; padding: 3px 7px; color: #9aa4b2; border-bottom: 2px solid transparent; cursor: pointer; }
   .lgw .seg button.on { color: var(--ink); border-bottom-color: var(--ink); }
@@ -194,7 +195,7 @@
     var app = document.getElementById('app');
     document.documentElement.lang = LANG; document.body.dir = LANG === 'ar' ? 'rtl' : 'ltr';
     // LD.e: 🌐 then EN | ع (the current one underlined), always at the top right.
-    var globe = '<div class="lgw" dir="ltr"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9 M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg>' +
+    var globe = '<div class="lgw" dir="ltr"><button class="gb2" data-act="lang" aria-label="' + T('other') + '"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18 M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9 M12 3c-2.5 2.7-3.8 5.7-3.8 9s1.3 6.3 3.8 9"/></svg></button>' +
       '<span class="seg"><button data-act="lang-en" aria-pressed="' + (LANG === 'en') + '"' + (LANG === 'en' ? ' class="on"' : '') + '>EN</button><button data-act="lang-ar" lang="ar" aria-pressed="' + (LANG === 'ar') + '"' + (LANG === 'ar' ? ' class="on"' : '') + '>ع</button></span></div>';
     if (!code) { app.innerHTML = '<div class="head" dir="ltr"><div class="ht"></div>' + globe + '</div><div class="box">' + T('noLink') + '</div>'; return; }
     if (!V) { app.innerHTML = '<div class="head" dir="ltr"><div class="ht"></div>' + globe + '</div><div class="box">' + esc(st.err || T('loading')) + '</div>'; return; }
@@ -253,6 +254,7 @@
       else if (k === 'save') save();
       else if (k === 'cancel') { draft = null; st.moving = false; st.box = null; st.pop = null; draw(); }
       else if (k === 'rm') { var d = edit(); delete d[st.pop]; st.pop = null; draw(); }
+      else if (k === 'lang') { LANG = LANG === 'ar' ? 'en' : 'ar'; ls('mh_lang', LANG); draw(); }
       else if (k === 'lang-en' || k === 'lang-ar') { var nl = k === 'lang-ar' ? 'ar' : 'en'; if (nl !== LANG) { LANG = nl; ls('mh_lang', LANG); draw(); } }
       else if (k === 'take') { st.pop = null; st.box = null; st.moving = true; draw(); }
       else if (k === 'rename') { st.box = st.pop; st.boxKind = 'rename'; st.pop = null; st.moving = false; draw(); }
