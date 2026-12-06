@@ -31,11 +31,12 @@
   .row { display: flex; align-items: center; gap: 12px; padding: 9px 14px; min-height: 50px; }
   .row + .row { border-top: 1px solid #EFEDE6; }
   .m { width: 60px; flex: none; font-size: 12.5px; color: var(--sub); }
-  .face { width: 28px; height: 28px; border-radius: 9px; background: #EEF1EC; color: #4C5F50; font-size: 10.5px; font-weight: 600; display: grid; place-items: center; flex: none; }
   .nm { flex: 1; font-size: 14px; }
   .pick { flex: 1; height: 32px; border-radius: 10px; border: 1.5px dashed #C9CCC2; background: none; color: var(--sage); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
   .pick.sel { border: 2px solid var(--sage); background: #EEF1EC; color: #4C5F50; }
-  .wait { flex: 1; display: flex; align-items: center; gap: 8px; height: 32px; border-radius: 10px; background: #F4F2EC; padding: 0 10px; opacity: .45; font-size: 12.5px; color: var(--sub); border: 0; font: inherit; text-align: start; }
+  .wait { flex: 1; min-width: 0; display: flex; align-items: center; gap: 8px; height: 32px; border-radius: 10px; background: #F4F2EC; padding: 0 10px; opacity: .45; border: 0; font: inherit; font-size: 12.5px; color: var(--sub); text-align: start; }
+  .wait > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .wait b { font-weight: 500; color: var(--ink); }
   button.wait { cursor: pointer; opacity: .6; }
   .row.dim .m { color: #C9CCC2; }
   [dir=rtl] .m { width: 80px; font-size: 12px; }
@@ -124,10 +125,10 @@
     V.months.forEach(function (m) {
       var isMine = mine && mine.round === m.round && m.state === 'waiting';
       h += '<div class="row' + (m.state === 'waiting' ? ' dim' : '') + '"><span class="m">' + month(m.round) + '</span>';
-      if (m.state === 'taken') h += '<span class="face">' + esc(String(m.name).slice(0, 2).toUpperCase()) + '</span><span class="nm" dir="auto">' + esc(m.name) + '</span>';
+      if (m.state === 'taken') h += '<span class="nm" dir="auto">' + esc(m.name) + '</span>';
       else if (m.state === 'waiting') {
         // WA.2: a held month is closed, except when no free month is left.
-        var tag = '<span class="face" style="width:22px;height:22px;font-size:9px">' + esc(String(m.name).slice(0, 2).toUpperCase()) + '</span><span>' + esc(m.name) + ' · ' + (isMine ? T('yourPick') + ' · ' : '') + T('wait') + '</span>';
+        var tag = '<span><b>' + esc(m.name) + '</b> · ' + (isMine ? T('yourPick') + ' · ' : '') + T('wait') + '</span>';
         h += V.free === 0 && !isMine ? '<button class="wait' + (sel === m.round ? ' sel' : '') + '" data-r="' + m.round + '">' + tag + '</button>' : '<span class="wait">' + tag + '</span>';
       } else h += '<button class="pick' + (sel === m.round ? ' sel' : '') + '" data-r="' + m.round + '">' + (sel === m.round ? '✓ ' + esc(keepName || '') + ' · ' + T('yourPick') : T('pick')) + '</button>';
       h += '</div>';
