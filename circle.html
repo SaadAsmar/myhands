@@ -14,7 +14,8 @@
   html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif; }
   body { padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 220px max(16px, env(safe-area-inset-left)); }
   .wrap { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; }
-  .top { display: flex; align-items: center; gap: 10px; }
+  /* The top line keeps the same places in English and Arabic (EN | ع never moves). */
+  .top { display: flex; align-items: center; gap: 10px; direction: ltr; }
   .coin { width: 34px; height: 34px; border-radius: 11px; background: #F2EBDD; color: #8A7148; display: grid; place-items: center; flex: none; }
   .kick { flex: 1; font-size: 12px; letter-spacing: .14em; color: var(--gold); font-weight: 600; }
   .lg { display: flex; align-items: center; gap: 4px; }
