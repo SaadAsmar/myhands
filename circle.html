@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Money Circle · MyHands</title>
+<meta property="og:title" content="Money Circle">
+<meta property="og:description" content="Pick your month.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap">
+<script>var DATA_URL = 'https://script.google.com/macros/s/AKfycbzQelg4rXTznMMPpdzcomH0FaZwGGFqZUl-0PMcDCY94EWXUZg6ZmPVQunu45BspC-E/exec';</script>
+<style>
+  :root { --bg: #F7F6F2; --card: #FDFCF9; --line: #E8E6DF; --ink: #2F3A33; --sub: #6F7771; --faint: #9A9F98; --sage: #647B68; --gold: #B98A3E; --terra: #A86F5C; --wa: #25A366; --serif: 'Newsreader', Georgia, serif; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.45 'Inter', -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  body { padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 220px max(16px, env(safe-area-inset-left)); }
+  .wrap { max-width: 440px; margin: 0 auto; display: flex; flex-direction: column; }
+  .top { display: flex; align-items: center; gap: 10px; }
+  .coin { width: 34px; height: 34px; border-radius: 11px; background: #F2EBDD; color: #8A7148; display: grid; place-items: center; flex: none; }
+  .kick { flex: 1; font-size: 12px; letter-spacing: .14em; color: var(--gold); font-weight: 600; }
+  .lg { display: flex; align-items: center; gap: 4px; }
+  .lg button { border: 0; background: none; font: inherit; color: var(--sub); font-size: 13px; padding: 4px 6px; cursor: pointer; border-bottom: 2px solid transparent; }
+  .lg button.on { color: var(--ink); font-weight: 600; border-bottom-color: var(--sage); }
+  h1 { margin: 10px 0 0; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.15; }
+  .sub { font-size: 13px; color: var(--sub); margin-top: 4px; }
+  .in { width: 100%; height: 48px; margin-top: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); padding: 0 14px; font: inherit; font-size: 15px; color: var(--ink); outline: none; }
+  .in:focus { border-color: var(--sage); }
+  .sec { display: flex; justify-content: space-between; font-size: 11px; letter-spacing: .12em; color: var(--sub); font-weight: 600; padding: 16px 2px 8px; }
+  .sec span:last-child { letter-spacing: 0; font-weight: 500; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 9px 14px; min-height: 50px; }
+  .row + .row { border-top: 1px solid #EFEDE6; }
+  .m { width: 60px; flex: none; font-size: 12.5px; color: var(--sub); }
+  .face { width: 28px; height: 28px; border-radius: 9px; background: #EEF1EC; color: #4C5F50; font-size: 10.5px; font-weight: 600; display: grid; place-items: center; flex: none; }
+  .nm { flex: 1; font-size: 14px; }
+  .pick { flex: 1; height: 32px; border-radius: 10px; border: 1.5px dashed #C9CCC2; background: none; color: var(--sage); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .pick.sel { border: 2px solid var(--sage); background: #EEF1EC; color: #4C5F50; }
+  .wait { flex: 1; display: flex; align-items: center; gap: 8px; height: 32px; border-radius: 10px; background: #F4F2EC; padding: 0 10px; opacity: .45; font-size: 12.5px; color: var(--sub); border: 0; font: inherit; text-align: start; }
+  button.wait { cursor: pointer; opacity: .6; }
+  .row.dim .m { color: #C9CCC2; }
+  [dir=rtl] .m { width: 80px; font-size: 12px; }
+  .note { text-align: center; color: var(--faint); font-size: 12.5px; padding: 12px 0; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 20px; text-align: center; color: var(--sub); margin-top: 20px; }
+  .sheet { position: fixed; left: 0; right: 0; bottom: 0; background: var(--card); border-top: 1px solid var(--line); border-radius: 22px 22px 0 0; padding: 14px max(20px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(20px, env(safe-area-inset-left)); box-shadow: 0 -10px 24px -18px rgba(0,0,0,.3); }
+  .sheet > div { max-width: 440px; margin: 0 auto; }
+  .sheet .lab { font-size: 11px; letter-spacing: .12em; color: var(--sub); font-weight: 600; margin-bottom: 8px; }
+  .bub { background: #E7F6EC; border-radius: 14px 14px 4px 14px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; color: #1F3A2A; }
+  [dir=rtl] .bub { border-radius: 14px 14px 14px 4px; }
+  .wa { margin-top: 12px; width: 100%; height: 52px; border: 0; border-radius: 16px; background: var(--wa); color: #fff; font: inherit; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+  .wa[disabled] { opacity: .5; }
+  .small { text-align: center; font-size: 11.5px; color: var(--faint); margin-top: 8px; }
+  .done { text-align: center; padding: 6px 0; }
+  .done b { display: block; font-family: var(--serif); font-weight: 400; font-size: 22px; }
+  .done span { font-size: 13px; color: var(--sub); }
+  .err { color: var(--terra); font-size: 13px; text-align: center; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="box">Loading…</div></div>
+<div class="sheet" id="sheet" hidden><div id="sheetIn"></div></div>
+<script>
+(function () {
+  var code = (location.search.match(/[?&]c=([A-Za-z0-9]+)/) || [])[1] || '';
+  var V = null, sel = -1, sending = false, err = '';
+  function ls(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  var LANG = ls('mh_lang') || (/^ar/i.test(navigator.language || '') ? 'ar' : 'en');
+  var MON = { en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+    ar: ['كانون الثاني', 'شباط', 'آذار', 'نيسان', 'أيار', 'حزيران', 'تموز', 'آب', 'أيلول', 'تشرين الأول', 'تشرين الثاني', 'كانون الأول'] };
+  var TX = {
+    en: { kick: 'MONEY CIRCLE', loading: 'Loading…', noLink: 'This link does not work.', off: 'This link is closed.', yourName: 'Your name',
+      pickHead: 'PICK YOUR MONTH', taken: 'taken', waiting: 'waiting', free: 'free', pick: 'Pick this month', yourPick: 'your pick',
+      wait: 'Waiting for approval', msgTo: 'MESSAGE TO ', send: 'Send on WhatsApp', held: 'Your month is held for you until {o} says OK',
+      needName: 'Write your name first', full: 'Full · all months are taken', sent: 'Sent ✓', sentSub: '{m} is held for you. {o} will confirm it.',
+      a: 'a month', people: 'people', from: 'from', by: 'by', until: '… until ', net: 'No connection. Try again.', err: 'Something went wrong. Try again.',
+      hi: 'Hi {o} 👋 I’d like to join {n} and take {m}.' },
+    ar: { kick: 'جمعية', loading: 'جارٍ التحميل…', noLink: 'هذا الرابط لا يعمل.', off: 'هذا الرابط مغلق.', yourName: 'اسمك',
+      pickHead: 'اختر شهرك', taken: 'محجوز', waiting: 'بانتظار', free: 'فارغ', pick: 'اختر هذا الشهر', yourPick: 'اختيارك',
+      wait: 'بانتظار الموافقة', msgTo: 'رسالة إلى ', send: 'أرسل على واتساب', held: 'شهرك محجوز لك حتى يوافق {o}',
+      needName: 'اكتب اسمك أولًا', full: 'مكتملة · كل الأشهر محجوزة', sent: 'تم الإرسال ✓', sentSub: '{m} محجوز لك. سيؤكده {o}.',
+      a: 'بالشهر', people: 'أشخاص', from: 'من', by: 'من تنظيم', until: '… حتى ', net: 'لا يوجد اتصال. حاول مجددًا.', err: 'حدث خطأ. حاول مجددًا.',
+      hi: 'مرحبا {o} 👋 بدي شارك بـ{n} وآخد شهر {m}.' }
+  };
+  function T(k, o) { var s = (TX[LANG] || TX.en)[k] || TX.en[k] || k; if (o) Object.keys(o).forEach(function (x) { s = s.split('{' + x + '}').join(o[x]); }); return s; }
+  function TS(m) {
+    if (LANG !== 'ar') return m;
+    var map = { 'This link does not work.': T('noLink'), 'This link is closed.': T('off'),
+      'This month is already taken. Pick another one.': 'هذا الشهر محجوز. اختر شهرًا آخر.', 'Someone is already waiting for this month. Pick a free one.': 'شخص آخر ينتظر هذا الشهر. اختر شهرًا فارغًا.',
+      'Too many requests are waiting. Try again later.': 'طلبات كثيرة بالانتظار. حاول لاحقًا.' };
+    return map[m] || m;
+  }
+  function month(r, long) {
+    var y = +V.firstMonth.slice(0, 4), m = +V.firstMonth.slice(5, 7) - 1 + r, yy = y + Math.floor(m / 12), mm = ((m % 12) + 12) % 12;
+    return MON[LANG][mm] + ' ' + (long ? yy : String(yy).slice(2));
+  }
+  function money(v) { return '$' + Number(v).toLocaleString('en-US'); }
+  function call(action, payload, ok, bad) {
+    fetch(DATA_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: action, payload: payload }) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) { if (r && r.ok) ok(r.data); else bad((r && r.error) || { message: T('err') }); })
+      .catch(function () { bad({ code: 'NET', message: T('net') }); });
+  }
+  var mine = (function () { try { return JSON.parse(ls('mh_circle_' + code) || 'null'); } catch (e) { return null; } })();
+  function load() {
+    call('clink.get', { code: code }, function (d) { V = d; draw(); }, function (e) { V = null; drawErr(TS(e.message)); });
+  }
+  function drawErr(m) {
+    document.getElementById('app').innerHTML = topHtml() + '<div class="box">' + esc(m) + '</div>';
+    document.getElementById('sheet').hidden = true;
+  }
+  function topHtml() {
+    return '<div class="top"><span class="coin"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M12 4c4 0 7 1.3 7 3s-3 3-7 3-7-1.3-7-3 3-3 7-3z M5 7v5c0 1.7 3 3 7 3s7-1.3 7-3V7 M5 12v5c0 1.7 3 3 7 3s7-1.3 7-3v-5"/></svg></span>' +
+      '<span class="kick">' + T('kick') + '</span><span class="lg" dir="ltr"><button data-act="en" class="' + (LANG === 'en' ? 'on' : '') + '">EN</button><button data-act="ar" lang="ar" class="' + (LANG === 'ar' ? 'on' : '') + '">ع</button></span></div>';
+  }
+  function nameNow() { var el = document.getElementById('nm'); return el ? el.value.trim() : ls('mh_circle_name'); }
+  function draw() {
+    document.documentElement.lang = LANG; document.body.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+    var keepName = nameNow();
+    var counts = { taken: 0, waiting: 0, free: V.free };
+    V.months.forEach(function (m) { if (m.state !== 'free') counts[m.state]++; });
+    var h = topHtml() + '<h1 dir="auto">' + esc(V.name) + '</h1><div class="sub">' + money(V.amount) + ' ' + T('a') + ' · ' + V.people + ' ' + T('people') + ' · ' + T('from') + ' ' + month(0, true) + ' · ' + T('by') + ' ' + esc(V.owner) + '</div>';
+    h += '<input class="in" id="nm" maxlength="40" autocomplete="name" dir="auto" placeholder="' + T('yourName') + '" value="' + esc(keepName) + '">';
+    h += '<div class="sec"><span>' + T('pickHead') + '</span><span>' + counts.taken + ' ' + T('taken') + (counts.waiting ? ' · ' + counts.waiting + ' ' + T('waiting') : '') + ' · ' + counts.free + ' ' + T('free') + '</span></div><div class="card">';
+    V.months.forEach(function (m) {
+      var isMine = mine && mine.round === m.round && m.state === 'waiting';
+      h += '<div class="row' + (m.state === 'waiting' ? ' dim' : '') + '"><span class="m">' + month(m.round) + '</span>';
+      if (m.state === 'taken') h += '<span class="face">' + esc(String(m.name).slice(0, 2).toUpperCase()) + '</span><span class="nm" dir="auto">' + esc(m.name) + '</span>';
+      else if (m.state === 'waiting') {
+        // WA.2: a held month is closed, except when no free month is left.
+        var tag = '<span class="face" style="width:22px;height:22px;font-size:9px">' + esc(String(m.name).slice(0, 2).toUpperCase()) + '</span><span>' + esc(m.name) + ' · ' + (isMine ? T('yourPick') + ' · ' : '') + T('wait') + '</span>';
+        h += V.free === 0 && !isMine ? '<button class="wait' + (sel === m.round ? ' sel' : '') + '" data-r="' + m.round + '">' + tag + '</button>' : '<span class="wait">' + tag + '</span>';
+      } else h += '<button class="pick' + (sel === m.round ? ' sel' : '') + '" data-r="' + m.round + '">' + (sel === m.round ? '✓ ' + esc(keepName || '') + ' · ' + T('yourPick') : T('pick')) + '</button>';
+      h += '</div>';
+    });
+    h += '</div>' + (V.free === 0 && !counts.waiting ? '<div class="note">' + T('full') + '</div>' : '');
+    document.getElementById('app').innerHTML = h;
+    drawSheet();
+  }
+  function msgText(r) { return T('hi', { o: V.owner, n: V.name, m: month(r, true) }) + '\n— ' + nameNow(); }
+  function drawSheet() {
+    var sh = document.getElementById('sheet'), box = document.getElementById('sheetIn');
+    if (sel < 0) { sh.hidden = true; return; }
+    sh.hidden = false;
+    var nm = nameNow();
+    box.innerHTML = '<div class="lab">' + T('msgTo') + esc(String(V.owner).toUpperCase()) + '</div><div class="bub" dir="auto">' + esc(msgText(sel)).replace(/\n/g, '<br>') + '</div>' +
+      '<button class="wa" data-act="send"' + (sending ? ' disabled' : '') + '><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg>' + T('send') + '</button>' +
+      (err ? '<div class="err">' + esc(err) + '</div>' : '<div class="small">' + T('held', { o: esc(V.owner) }) + '</div>');
+  }
+  function send() {
+    var nm = nameNow();
+    if (!nm) { err = T('needName'); drawSheet(); var el = document.getElementById('nm'); if (el) el.focus(); return; }
+    ls('mh_circle_name', nm);
+    sending = true; err = ''; drawSheet();
+    var r = sel, text = msgText(r);
+    // Hold the month first; then open WhatsApp with the message to the organizer.
+    var phone = String(V.phone || '').replace(/[^\d]/g, '');
+    call('clink.ask', { code: code, round: r, name: nm }, function (d) {
+      V = d; sending = false; mine = { round: r, name: nm }; ls('mh_circle_' + code, JSON.stringify(mine)); sel = -1; draw();
+      var sh = document.getElementById('sheet'); sh.hidden = false;
+      document.getElementById('sheetIn').innerHTML = '<div class="done"><b>' + T('sent') + '</b><span>' + T('sentSub', { m: month(r, true), o: esc(V.owner) }) + '</span></div>';
+      setTimeout(function () { location.href = 'https://wa.me/' + phone + '?text=' + encodeURIComponent(text); }, 500);
+    }, function (e) { sending = false; err = TS(e.message); load(); drawSheet(); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-r],[data-act]'); if (!b) return;
+    var a = b.getAttribute('data-act');
+    if (a === 'en' || a === 'ar') { LANG = a; ls('mh_lang', a); if (V) draw(); else load(); return; }
+    if (a === 'send') { send(); return; }
+    var r = +b.getAttribute('data-r'); err = ''; sel = sel === r ? -1 : r; draw();
+  });
+  document.addEventListener('input', function (e) { if (e.target.id === 'nm' && sel >= 0) drawSheet(); });
+  if (!code) drawErr(T('noLink')); else load();
+})();
+</script>
+</body>
+</html>
