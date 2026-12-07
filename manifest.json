@@ -1,0 +1,11 @@
+{
+  "name": "MyHands",
+  "short_name": "MyHands",
+  "display": "standalone",
+  "background_color": "#F7F6F2",
+  "theme_color": "#5B6E5D",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

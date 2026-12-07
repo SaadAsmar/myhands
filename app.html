@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MyHands</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MyHands">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F7F6F2">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+  /* HM.1: MyHands on the home screen — the app full screen, with the hand icon. */
+  html, body { margin: 0; height: 100%; background: #F7F6F2; color: #2F3A33; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  @media (prefers-color-scheme: dark) { html, body { background: #151916; color: #E6E9E3; } .card { background: #1E2420 !important; border-color: #2E3530 !important; } .sub, .step small { color: #9BA49D !important; } }
+  #frame { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: none; }
+  .standalone #frame { display: block; }
+  .standalone #help { display: none; }
+  #help { max-width: 420px; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) max(20px, env(safe-area-inset-right)) 40px max(20px, env(safe-area-inset-left)); }
+  .logo { width: 84px; height: 84px; border-radius: 24px; display: block; margin: 0 auto 18px; box-shadow: 0 12px 26px -14px rgba(47,58,51,.5); }
+  h1 { font-family: Newsreader, Georgia, serif; font-weight: 400; font-size: 30px; text-align: center; margin: 0; }
+  .sub { text-align: center; color: #6F7771; font-size: 14px; margin: 6px 0 22px; }
+  .card { background: #FDFCF9; border: 1px solid #E8E6DF; border-radius: 20px; padding: 6px 16px; margin-bottom: 12px; }
+  .card b { display: block; font-size: 13px; letter-spacing: .1em; color: #A86F5C; padding: 12px 0 4px; }
+  .step { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; font-size: 15px; line-height: 1.45; }
+  .step i { flex: none; width: 24px; height: 24px; border-radius: 50%; background: #E7ECE6; color: #4C5F50; font-style: normal; font-size: 12px; font-weight: 600; display: grid; place-items: center; margin-top: 1px; }
+  .step small { display: block; color: #6F7771; font-size: 12.5px; }
+  .open { display: flex; align-items: center; justify-content: center; height: 52px; border-radius: 16px; background: #647B68; color: #fff; font-weight: 600; text-decoration: none; margin-top: 18px; }
+  #out { position: fixed; left: max(10px, env(safe-area-inset-left)); bottom: max(10px, env(safe-area-inset-bottom)); z-index: 2; display: none; font-size: 12px; color: #6F7771; background: rgba(253,252,249,.9); border: 1px solid #E8E6DF; border-radius: 10px; padding: 6px 10px; text-decoration: none; }
+  .standalone #out.show { display: block; }
+  [dir="rtl"] .step { text-align: right; }
+</style>
+</head>
+<body>
+<iframe id="frame" title="MyHands" allow="clipboard-write"></iframe>
+<a id="out" target="_blank" rel="noopener">↗ Open in the browser</a>
+<div id="help">
+  <img class="logo" src="apple-touch-icon.png" alt="">
+  <h1 id="t1">MyHands on your home screen</h1>
+  <p class="sub" id="t2">One tap opens it full screen, with the hand icon.</p>
+  <div class="card"><b>IPHONE (SAFARI)</b>
+    <div class="step"><i>1</i><span id="i1">Tap the Share button <small>The square with an arrow, at the bottom of Safari</small></span></div>
+    <div class="step"><i>2</i><span id="i2">Choose “Add to Home Screen”, then Add</span></div>
+  </div>
+  <div class="card"><b>ANDROID (CHROME)</b>
+    <div class="step"><i>1</i><span id="a1">Tap ⋮ at the top right</span></div>
+    <div class="step"><i>2</i><span id="a2">Choose “Add to Home screen” (or Install app)</span></div>
+  </div>
+  <a class="open" id="go">Open MyHands now</a>
+</div>
+<script>
+  var DEF = 'https://script.google.com/macros/s/AKfycbxXMMI6U8LKi3kg4mPHB3rq5wl7IsdTvDwnWigUz0k3OgyYVVaORALHxWDCD9CHgA_b/exec';
+  var a = new URLSearchParams(location.search).get('a') || '';
+  var APP = /^https:\/\/script\.google\.com\/[\w\/.-]+\/exec$/.test(a) ? a : DEF;
+  var standalone = window.navigator.standalone === true || (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches);
+  document.getElementById('go').href = APP;
+  document.getElementById('out').href = APP;
+  if (/^ar/i.test(navigator.language || '')) {
+    document.documentElement.dir = 'rtl'; document.documentElement.lang = 'ar';
+    var T = { t1: 'MyHands على شاشتك الرئيسية', t2: 'ضغطة واحدة تفتحه بملء الشاشة، مع أيقونة اليد.',
+      i1: 'اضغط زر المشاركة <small>المربع مع السهم، أسفل Safari</small>', i2: 'اختر «إضافة إلى الشاشة الرئيسية» ثم إضافة',
+      a1: 'اضغط ⋮ في الأعلى', a2: 'اختر «إضافة إلى الشاشة الرئيسية» (أو تثبيت التطبيق)', go: 'افتح MyHands الآن', out: '↗ افتح في المتصفح' };
+    Object.keys(T).forEach(function (k) { document.getElementById(k).innerHTML = T[k]; });
+  }
+  if (standalone) {
+    document.documentElement.className = 'standalone';
+    document.getElementById('frame').src = APP;
+    // If Google cannot sign you in here, this small link opens the app in the browser instead.
+    var out = document.getElementById('out');
+    setTimeout(function () { out.classList.add('show'); }, 2500);
+    setTimeout(function () { out.classList.remove('show'); }, 12000);
+  }
+</script>
+</body>
+</html>
